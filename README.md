@@ -1,4 +1,6 @@
-# channel-surgery
+# task-neuron-ablation
+
+**Do Small Language Models Have Task-Specific Neurons? Causal Ablation and Structured Pruning of MLP Channels in Qwen3-0.6B**
 
 Switch off small parts of a language model and see which skills break.
 
