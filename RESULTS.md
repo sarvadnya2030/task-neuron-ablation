@@ -52,3 +52,14 @@ Raw: results/ablation_loss/*@0.005.json, computed with report.analyse (Holm over
 
 ### 2026-12-30, Experiment E instrumentation: prune.py (CPU, FP32)
 Sliced model vs masked model on 9 eval prompts, 3 masks (430 / 4301 / 21504 channels): argmax agreement 1.0, max logit diff <= 1.3e-4; parameters -0.18% / -1.76% / -8.79%. Raw: results/prune_check.json. This checks the slicing only: says nothing about quality; latency, VRAM and file size not yet measured (needs idle GPU).
+- 2026-12-30 16:55: run paused at user's request, 344/601 loss conditions saved; resume with run_all.sh (finished ones are skipped).
+
+### 2026-12-30 18:55, second interim look (500/601; loss only; rules unchanged)
+Grad-selective own-task loss increase (random) at 2/5/10%: math +0.74(+0.02) +1.15(-0.00) +1.58(-0.12); code +1.38(+0.06) +2.03(+0.18) +2.80(+0.23); knowledge +3.55(+0.38) +4.61(+0.41) +4.52(+0.52). Cross-task damage grows with size: code set on knowledge +0.78 at 5% (random 0.49), +1.94 at 10% (random 1.24). Not a final verdict.
+
+### 2026-12-30 20:04, loss stage COMPLETE (601/601). Raw: results/ablation_loss/, results/summary_loss.csv, results/verdicts_loss.json
+Pre-declared criterion (beats matched random with Holm p<0.05 and beats both other tasks): 66/72 task-level cells. Primary metric (grad-selective): 18/18 (3 tasks x 6 sizes). The 6 failures are math/code at 10-25% with mean_abs, downstream or engaged sets (beat random, not other tasks). Loss only; accuracy stage started 20:04. Match quality of controls at large sizes still to be reviewed.
+- 2026-12-30 20:08: accuracy stage stopped at user's request, 0/73 saved; loss stage complete (601/601). Resume with run_all.sh.
+
+### 2026-12-30, handoff review (HANDOFF.md)
+Selective sets at level 0.25 are capped by eligibility (math 12.9%, code 13.9%, knowledge 22.1% of channels). Knowledge grad set at that level (+5.62) does not exceed the worst single random seed (+6.02): passes the coded seed-averaged rule, not the 'beyond the spread over seeds' wording in PROTOCOL.md (17/18 under that reading).

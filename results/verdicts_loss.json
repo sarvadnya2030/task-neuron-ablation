@@ -1,0 +1,658 @@
+{
+ "conditions": 601,
+ "gate": {
+  "math": true,
+  "code": true,
+  "knowledge": true
+ },
+ "verdicts": [
+  {
+   "task": "math",
+   "set": "selective_math_downstream",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "engaged_math",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "engaged_math",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_grad_x_act",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_grad_x_act",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_downstream",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_mean_abs",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "engaged_math",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_mean_abs",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "engaged_math",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_downstream",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_grad_x_act",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_downstream",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": false,
+   "success": false
+  },
+  {
+   "task": "math",
+   "set": "selective_math_grad_x_act",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "engaged_math",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_mean_abs",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "engaged_math",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": false,
+   "success": false
+  },
+  {
+   "task": "math",
+   "set": "selective_math_mean_abs",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_mean_abs",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": false,
+   "success": false
+  },
+  {
+   "task": "math",
+   "set": "selective_math_downstream",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_grad_x_act",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_downstream",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_grad_x_act",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "math",
+   "set": "selective_math_mean_abs",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": false,
+   "success": false
+  },
+  {
+   "task": "code",
+   "set": "selective_code_grad_x_act",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_grad_x_act",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_downstream",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_mean_abs",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_mean_abs",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_grad_x_act",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "engaged_code",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "engaged_code",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_downstream",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_mean_abs",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_downstream",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "engaged_code",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_downstream",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": false,
+   "success": false
+  },
+  {
+   "task": "code",
+   "set": "selective_code_grad_x_act",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_grad_x_act",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "engaged_code",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": false,
+   "success": false
+  },
+  {
+   "task": "code",
+   "set": "selective_code_mean_abs",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_mean_abs",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "engaged_code",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_mean_abs",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "engaged_code",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_downstream",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_grad_x_act",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "code",
+   "set": "selective_code_downstream",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_mean_abs",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_mean_abs",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_mean_abs",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_downstream",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "engaged_knowledge",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "engaged_knowledge",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "engaged_knowledge",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_grad_x_act",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_downstream",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "engaged_knowledge",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_downstream",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "engaged_knowledge",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_grad_x_act",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_mean_abs",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "engaged_knowledge",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_grad_x_act",
+   "level": 0.02,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_mean_abs",
+   "level": 0.005,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_downstream",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_mean_abs",
+   "level": 0.05,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_grad_x_act",
+   "level": 0.1,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_grad_x_act",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_downstream",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_grad_x_act",
+   "level": 0.25,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  },
+  {
+   "task": "knowledge",
+   "set": "selective_knowledge_downstream",
+   "level": 0.01,
+   "gated_out": false,
+   "beats_matched_random": true,
+   "beats_other_tasks": true,
+   "success": true
+  }
+ ]
+}
