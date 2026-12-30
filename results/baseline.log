@@ -1,0 +1,92 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 215/311 [00:00<00:00, 2124.84it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2167.83it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+math
+  8/200
+  16/200
+  24/200
+  32/200
+  40/200
+  48/200
+  56/200
+  64/200
+  72/200
+  80/200
+  88/200
+  96/200
+  104/200
+  112/200
+  120/200
+  128/200
+  136/200
+  144/200
+  152/200
+  160/200
+  168/200
+  176/200
+  184/200
+  192/200
+  200/200
+{'task': 'math', 'n': 200, 'accuracy': 0.625, 'tf_loss': 1.5211012947559357, 'gen_tokens_mean': 235.16, 'hit_max_new': 0.035, 'sec_per_item_batched': 2.385021789073944, 'batch_size': 8, 'peak_vram_gb': 4.056242942810059}
+code
+  8/200
+  16/200
+  24/200
+  32/200
+  40/200
+  48/200
+  56/200
+  64/200
+  72/200
+  80/200
+Traceback (most recent call last):
+  File "/mnt/storage/neural-cartridge-lab/evaluate.py", line 53, in <module>
+    res["tasks"][t] = evaluate(model, tok, t, ev[t][:a.limit])
+  File "/mnt/storage/neural-cartridge-lab/evaluate.py", line 34, in evaluate
+    texts, lens, secs = generate(model, tok, items, MAX_NEW[task], bs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/storage/neural-cartridge-lab/evaluate.py", line 23, in generate
+    g = model.generate(**enc, max_new_tokens=max_new, do_sample=False, temperature=None, top_p=None, top_k=None,
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/generation/utils.py", line 2535, in generate
+    result = decoding_method(
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/generation/utils.py", line 2728, in _sample
+    outputs = self._prefill(
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/generation/utils.py", line 3776, in _prefill
+    return self(**model_inputs, return_dict=True)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/utils/generic.py", line 843, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 506, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/utils/generic.py", line 917, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/utils/output_capturing.py", line 253, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 436, in forward
+    hidden_states = decoder_layer(
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 323, in forward
+    hidden_states, _ = self.self_attn(
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 280, in forward
+    attn_output, attn_weights = attention_interface(
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/integrations/sdpa_attention.py", line 92, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 7.60 GiB of which 44.25 MiB is free. Including non-PyTorch memory, this process has 5.37 GiB memory in use. Process 3255169 has 2.18 GiB memory in use. Of the allocated memory 5.14 GiB is allocated by PyTorch, and 120.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

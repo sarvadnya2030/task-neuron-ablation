@@ -1,0 +1,29 @@
+[
+ {
+  "mask": "selective_math_grad_x_act@0.005",
+  "channels_removed": 430,
+  "params_before": 751632384,
+  "params_after": 750311424,
+  "percent_smaller": 0.1757454878367774,
+  "max_logit_diff": 0.0001049041748046875,
+  "argmax_agreement": 1.0
+ },
+ {
+  "mask": "selective_code_grad_x_act@0.05",
+  "channels_removed": 4301,
+  "params_before": 751632384,
+  "params_after": 738419712,
+  "percent_smaller": 1.7578635888046037,
+  "max_logit_diff": 0.00010967254638671875,
+  "argmax_agreement": 1.0
+ },
+ {
+  "mask": "shared@0.25",
+  "channels_removed": 21504,
+  "params_before": 751632384,
+  "params_after": 685572096,
+  "percent_smaller": 8.788909233586189,
+  "max_logit_diff": 0.00012683868408203125,
+  "argmax_agreement": 1.0
+ }
+]

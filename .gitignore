@@ -1,0 +1,8 @@
+hf/
+__pycache__/
+results/activations/
+results/discarded/
+results/ablation_*/
+results/*.npz
+results/*.csv
+results/pipeline.log

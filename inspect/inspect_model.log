@@ -1,0 +1,64 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [00:00<00:06,  1.37it/s]Fetching 10 files:  30%|███       | 3/10 [00:00<00:01,  4.35it/s]Fetching 10 files:  60%|██████    | 6/10 [00:01<00:00,  6.24it/s]Fetching 10 files:  80%|████████  | 8/10 [00:01<00:00,  4.09it/s]Fetching 10 files:  90%|█████████ | 9/10 [02:03<00:25, 25.62s/it]Fetching 10 files: 100%|██████████| 10/10 [03:42<00:00, 42.30s/it]Fetching 10 files: 100%|██████████| 10/10 [03:42<00:00, 22.22s/it]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<00:58,  5.33it/s]Loading weights:  44%|████▍     | 137/311 [00:00<00:00, 575.33it/s]Loading weights:  69%|██████▉   | 215/311 [00:00<00:00, 651.48it/s]Loading weights:  94%|█████████▍| 292/311 [00:00<00:00, 638.77it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 585.05it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+revision c1899de289a04d12100db370d81485cdf75e47ca | torch 2.5.1+cu121 | transformers 5.3.0
+class Qwen3MLP(nn.Module):
+    def __init__(self, config):
+        super().__init__()
+        self.config = config
+        self.hidden_size = config.hidden_size
+        self.intermediate_size = config.intermediate_size
+        self.gate_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=False)
+        self.up_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=False)
+        self.down_proj = nn.Linear(self.intermediate_size, self.hidden_size, bias=False)
+        self.act_fn = ACT2FN[config.hidden_act]
+
+    def forward(self, x):
+        down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+        return down_proj
+
+{'num_hidden_layers': 28, 'hidden_size': 1024, 'intermediate_size': 3072, 'hidden_act': 'silu', 'tie_word_embeddings': True, 'num_attention_heads': 16, 'vocab_size': 151936, 'max_position_embeddings': 40960}
+Qwen3DecoderLayer(
+  (self_attn): Qwen3Attention(
+    (q_proj): Linear(in_features=1024, out_features=2048, bias=False)
+    (k_proj): Linear(in_features=1024, out_features=1024, bias=False)
+    (v_proj): Linear(in_features=1024, out_features=1024, bias=False)
+    (o_proj): Linear(in_features=2048, out_features=1024, bias=False)
+    (q_norm): Qwen3RMSNorm((128,), eps=1e-06)
+    (k_norm): Qwen3RMSNorm((128,), eps=1e-06)
+  )
+  (mlp): Qwen3MLP(
+    (gate_proj): Linear(in_features=1024, out_features=3072, bias=False)
+    (up_proj): Linear(in_features=1024, out_features=3072, bias=False)
+    (down_proj): Linear(in_features=3072, out_features=1024, bias=False)
+    (act_fn): SiLUActivation()
+  )
+  (input_layernorm): Qwen3RMSNorm((1024,), eps=1e-06)
+  (post_attention_layernorm): Qwen3RMSNorm((1024,), eps=1e-06)
+)
+model.layers.0.mlp.gate_proj.weight (3072, 1024)
+model.layers.0.mlp.up_proj.weight (3072, 1024)
+model.layers.0.mlp.down_proj.weight (1024, 3072)
+params total=751,632,384 mlp=264,241,152 (35.2%)
+OK: down_proj pre-hook == SiLU(gate x) * up x;  shape (1, 10, 3072) | negative fraction 0.506
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:02<11:09,  2.16s/it]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 143.16it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+Traceback (most recent call last):
+  File "/mnt/storage/neural-cartridge-lab/inspect/inspect_model.py", line 37, in <module>
+    mm = AutoModelForCausalLM.from_pretrained(path, dtype=dt).cuda().eval()
+  File "/home/admin-/.local/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3526, in cuda
+    return super().cuda(*args, **kwargs)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1050, in cuda
+    return self._apply(lambda t: t.cuda(device))
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 900, in _apply
+    module._apply(fn)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 900, in _apply
+    module._apply(fn)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 900, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 927, in _apply
+    param_applied = fn(param)
+  File "/home/admin-/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1050, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 7.60 GiB of which 24.25 MiB is free. Process 2487 has 724.00 MiB memory in use. Process 2486 has 724.00 MiB memory in use. Including non-PyTorch memory, this process has 956.00 MiB memory in use. Process 3202758 has 5.22 GiB memory in use. Of the allocated memory 854.84 MiB is allocated by PyTorch, and 5.16 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

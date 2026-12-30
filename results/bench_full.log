@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 233/311 [00:00<00:00, 2324.47it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2274.56it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+math 200 mean loss 1.5211 9.8s peak 7.19 GB
+math longest item |batched - single| = 7.15e-07
+code 200 mean loss 1.9200 8.3s peak 7.19 GB
+code longest item |batched - single| = 0.00e+00
+knowledge 300 mean loss 6.1739 3.5s peak 7.19 GB
+knowledge longest item |batched - single| = 1.43e-06
+code_humaneval 164 mean loss 0.3837 16.9s peak 7.19 GB
+code_humaneval longest item |batched - single| = 1.49e-08
