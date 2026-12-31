@@ -39,7 +39,7 @@ Question: does Qwen3-0.6B have MLP channels specialised for math, code or factua
 Evidence labels: **[M]** measured, in a raw file. **[P]** preliminary observation. **[H]** hypothesis. **[N]** not performed. **Unavailable** means not recorded.
 
 ## 0. Read this first
-- **[M]** Teacher-forced loss stage complete (601/601). **Accuracy stage not run (0/73).** Every effect below is a change in loss, not in accuracy.
+- **[M]** Teacher-forced loss stage complete (601/601). Accuracy stage complete (73/73, 2026-12-31): 9/18 task-level cells meet the criterion (math 5/6, code 4/6, knowledge gated out); see RESULTS.md and results/summary_generate.csv. The effects below in this file are changes in loss.
 - **[M]** The pre-coded criterion passes in 66/72 task-level cells, 18/18 for the primary sets.
 - **"25%" is not 25% for the selective sets.** Too few channels were eligible: math 11,067 (12.9%), code 11,946 (13.9%), knowledge 18,968 (22.1%). Earlier verbal summaries saying "every size up to 25%" overstated this.
 - **Knowledge at its top level does not exceed the seed spread.** Its set costs +5.62; the worst single random seed costs +6.02. It passes the coded rule (seeds averaged, excess +1.41) but PROTOCOL.md also says "beyond the spread over seeds". Under that reading the primary result is 17/18. Decide which rule the paper uses and say so.

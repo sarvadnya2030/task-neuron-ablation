@@ -63,3 +63,36 @@ Pre-declared criterion (beats matched random with Holm p<0.05 and beats both oth
 
 ### 2026-12-30, handoff review (HANDOFF.md)
 Selective sets at level 0.25 are capped by eligibility (math 12.9%, code 13.9%, knowledge 22.1% of channels). Knowledge grad set at that level (+5.62) does not exceed the worst single random seed (+6.02): passes the coded seed-averaged rule, not the 'beyond the spread over seeds' wording in PROTOCOL.md (17/18 under that reading).
+
+## 2026-12-30: accuracy stage started on a second machine
+- Machine: ZBook, RTX A5000 Laptop 16 GB, driver 580.196.07; torch 2.5.1+cu124, transformers 5.3.0, datasets 5.0.1, numpy 2.2.6 (laptop had cu121 and datasets 4.6.0). Code at e3eb18f, ~/task-neuron-ablation.
+- Cross-machine check (original model): evaluation item ids identical for all four sets; per-item loss vs laptop, mean / max abs diff: math 1.34e-6 / 4.89e-6, code 1.22e-6 / 5.25e-6, knowledge 8.06e-6 / 7.06e-5, HumanEval 4.22e-7 / 3.52e-6. Sandbox pass/fail test correct.
+- Run: `ablate.py generate`, 73 conditions, started about 23:54. Log results/generate.log, GPU samples every 60 s in results/gpu_generate.csv (both on the ZBook). First samples: 68-69 C, 80 W, 96-99 % use.
+
+### Accuracy stage restarted with a larger batch (0 conditions had finished)
+- Benchmark on the A5000, unmasked model, 128 new tokens, tokens/s (peak GB). math: bs16 428 (3.8), bs32 514 (4.7), bs64 481 (7.2), bs128 501 (11.6). code: bs16 405 (3.8), bs32 481 (4.8), bs64 524 (6.8), bs128 out of memory. Outputs of the first 32 items were identical to bs16 at every size that ran.
+- GPU is at its 80 W software power cap (reported max 85 W), nvidia-powerd inactive.
+- Change: generation batch 16/16/16/8 -> 32/32/32/16; scoring runs in 8 threads. Every condition in this run, including "original", uses these settings. Laptop baseline.json used 8/4/8/4 (math, code, knowledge, HumanEval).
+- Batch 32 crashed (CUDA out of memory) on the code set, batch at items 64-95: item 87 has a 1,759-token prompt (median 71) and padding the batch to it does not fit. The 128-token benchmark did not cover this. Fix: batches with a prompt over 800 tokens are generated in groups of 8 (depends only on the inputs, so identical in every condition). No condition had finished.
+- nvidia-powerd enabled on the ZBook by the user: power limit 80 -> 85 W (the daemon logs that full Dynamic Boost is unsupported).
+- Correction: the laptop split above was stopped by the user within about two minutes; no laptop condition finished. The whole accuracy stage stays on the A5000.
+- 2026-12-31: accuracy stage split across two machines. Laptop (RTX 2070 8 GB) runs "original" plus both largest levels (0.25 and 0.10, 25 conditions) at batch 16/16/16/8; the A5000 runs the rest at 32/32/32/16. Each level stays on one machine so selective vs random is same-hardware; laptop JSONs are copied to the A5000 so it skips them. ablate.py gained --levels and --half-batch.
+- 2026-12-31 01:10 laptop share of accuracy run started (25% then 10%, batch 8/4/8/4) after user's go.
+- 2026-12-31 01:40: laptop "original" took 1856 s (ZBook 858 s) and matches the laptop baseline accuracy on all four sets (0.625 / 0.265 / 0.093 / 0.396), as does the ZBook's. Laptop share now projected to end about 14:00, not midday. Merge rule: take a level from one machine only (laptop's if all 12 of its conditions finished, else the ZBook's).
+
+### Progress 2026-12-31 08:06 (partial, no statistics yet)
+- ZBook 32 conditions, laptop 8. Laptop conditions at 25% take about 52 min each, so it now stops after the 25% size (stop_after_25.sh) and the ZBook does 10%.
+- Own-task accuracy, selected vs mean of 3 random draws. 0.5%: math 13.5 vs 55.2; MBPP 1.5 vs 23.7 (HumanEval 5.5 vs 38.0); knowledge 10.0 vs 10.1. 1%: math 4.5 vs 51.0; MBPP 0.0 vs 24.2; knowledge 10.3 vs 8.9.
+- Knowledge shows no accuracy effect at 0.5% or 1% despite the loss increase. At 25% nearly everything is destroyed for selected and random alike.
+- 2026-12-31: hardware naming: the 'laptop' (RTX 2070 8 GB) is an MSI; the A5000 machine is the ZBook. Target venue under consideration: NAACL 2027 SRW (direct deadline 2027-01-11, AoE).
+- 2026-12-31 11:12: MSI thermal guard stopped its run (above 87 C for 5 min) with 10 of 12 conditions at 25% done.
+- 2026-12-31 12:27 MSI resumed for the last 2 conditions at 25% (run1 logs kept as *_run1.*).
+- 2026-12-31 12:43 MSI run paused (SIGSTOP) at user request; the 'seconds' value of the interrupted condition will include the pause.
+- 2026-12-31 12:43 MSI run stopped to free its GPU for the user; 10 of 12 conditions at 25% saved, so the ZBook will do the whole 25% level.
+- 2026-12-31 12:59 MSI resumed for the last 2 conditions at 25%.
+- 2026-12-31 12:56 MSI resumed again, so it finishes the 25% level (the 12:43 note about the ZBook doing all of it no longer applies). Full state: STATE.md.
+
+## 2026-12-31: accuracy stage complete (73/73)
+- Merge: 0.5-10% and `original` from the ZBook (A5000), 25% from the laptop (RTX 2070). Both `original` runs agree on every item on all four sets. Raw: results/zbook/, results/ablation_generate_msi/, merged results/ablation_generate/.
+- Criterion (beats 3-seed matched random with Holm p<0.05 and beats both other tasks): 9/18. Math 5/6 (0.5-10%; 25% does not beat random after Holm). Code 4/6 (0.5-5%; 10% and 25% do not beat the other tasks). Knowledge gated out (baseline 9.3%).
+- Full table: results/summary_generate.csv; verdicts: results/verdicts_generate.json.

@@ -1,10 +1,11 @@
 """Held-out evaluation: accuracy, teacher-forced loss, generation length, latency, peak VRAM."""
 import argparse, json, os, subprocess, time, torch, transformers
 import torch.nn.functional as F
+from concurrent.futures import ThreadPoolExecutor
 from common import *
 
 # fixed per eval set for every condition (code prompts and answers are longer)
-BATCH = {"math": 16, "code": 16, "knowledge": 16, "code_humaneval": 8}  # generation
+BATCH = {"math": 32, "code": 32, "knowledge": 32, "code_humaneval": 16}  # generation
 
 def patient(f):
     """Another program may grab GPU memory for a while: wait and redo the same batch, same settings."""
@@ -43,15 +44,19 @@ def tf_loss(model, tok, items, bs=16):
 @torch.no_grad()
 def generate(model, tok, items, max_new, bs):
     texts, lens, secs = [], [], 0.0
-    for i in range(0, len(items), bs):
-        enc = tok.pad({"input_ids": [chat_ids(tok, x["prompt"]) for x in items[i:i + bs]]}, return_tensors="pt").to("cuda")
+    ids, chunks = [chat_ids(tok, x["prompt"]) for x in items], []
+    for i in range(0, len(items), bs):  # one very long prompt pads the whole batch: split those batches in small groups
+        step = 8 if max(map(len, ids[i:i + bs])) > 800 else bs
+        chunks += [ids[j:min(j + step, i + bs)] for j in range(i, min(i + bs, len(items)), step)]
+    for chunk in chunks:
+        enc = tok.pad({"input_ids": chunk}, return_tensors="pt").to("cuda")
         t = time.time()
         g = patient(lambda: model.generate(**enc, max_new_tokens=max_new, do_sample=False, temperature=None, top_p=None, top_k=None,
                                            pad_token_id=tok.pad_token_id))[:, enc.input_ids.shape[1]:]
         secs += time.time() - t
         texts += tok.batch_decode(g, skip_special_tokens=True)
         lens += (g != tok.pad_token_id).sum(1).tolist()
-        print(f"  {i + len(g)}/{len(items)}", flush=True)
+        print(f"  {len(texts)}/{len(items)}", flush=True)
     return texts, lens, secs
 
 def evaluate(model, tok, task, items):
@@ -59,7 +64,8 @@ def evaluate(model, tok, task, items):
     torch.cuda.reset_peak_memory_stats()
     loss = tf_loss(model, tok, items)
     texts, lens, secs = generate(model, tok, items, MAX_NEW[task], bs)
-    ok = [SCORE[task](t, x) for t, x in zip(texts, items)]
+    with ThreadPoolExecutor(8) as pool:  # code tests are separate sandboxed processes; order is preserved
+        ok = list(pool.map(SCORE[task], texts, items))
     return {"task": task, "n": len(items), "accuracy": sum(ok) / len(ok), "tf_loss": sum(loss) / len(loss),
             "gen_tokens_mean": sum(lens) / len(lens), "hit_max_new": sum(l >= MAX_NEW[task] for l in lens) / len(lens),
             "sec_per_item_batched": secs / len(items), "batch_size": bs,

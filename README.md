@@ -8,7 +8,7 @@ Switch off small parts of a language model and see which skills break.
 
 **Method:** score channels on calibration data, zero them, and compare the damage on held-out examples with matched random channels. Then physically slice them out (structured pruning).
 
-**Status (work in progress):** baseline, channel selection and loss ablation (601 of 601 conditions) are done, and pruning is verified against masking on forward outputs. The accuracy stage and the pruning speed/memory/size benchmarks have not been run, so there is no accuracy claim. Loss results and their caveats are in `HANDOFF.md`.
+**Status (work in progress):** baseline, channel selection, loss ablation (601 of 601 conditions) and accuracy ablation (73 of 73) are done, and pruning is verified against masking on forward outputs. The pruning speed/memory/size benchmarks have not been run. Accuracy results are in `RESULTS.md`.
 
 - `PROTOCOL.md`: design and success rules, fixed before ablation results
 - `run_all.sh`: evaluate, collect, analyze, ablate
