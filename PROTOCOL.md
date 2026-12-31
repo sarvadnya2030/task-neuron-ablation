@@ -79,3 +79,11 @@ Holm family = all selective sets of a task across metrics, levels and eval sets.
 selective_* sets require the task to exceed both others, so they are disjoint by construction; their 0 overlap is not a finding.
 Added engaged_{task}: margin over its own copy control and above surface controls only, overlap allowed. Same matched-random
 controls, same verdict rule, in the same Holm family. Loss stage only.
+
+## Change 2 (2026-12-31, after all first-round results, before any gradient-matched ablation result): gradient-matched controls
+- Random controls for selective_{t}_grad_x_act are matched per layer on the target task's response grad*act in 100 bins (matched_random, bins=100),
+  same count, disjoint from the target; shortfalls filled from the nearest bin. Bin count chosen from matching quality only, no ablation results.
+- Levels 0.5, 1, 2, 5 %. Loss: math, code, knowledge, 5 seeds. Accuracy: math and code, 3 seeds, levels 0.5 and 1 % (laptop, batch 8/4/8/4; selected sets and original rerun there).
+- Verdict rule unchanged (report.py). Holm family = the selective sets of one task across these levels and eval sets.
+- Outcomes: survives = claim task-specific channels; smaller but passing = report the smaller excess; fails = the selection score explains the effect.
+- Code: gm.py. Results: results/ablation_{loss,generate}_gm/. Earlier results are not overwritten.

@@ -1,0 +1,110 @@
+[
+ {
+  "task": "math",
+  "set": "selective_math_grad_x_act",
+  "level": 0.005,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "math",
+  "set": "selective_math_grad_x_act",
+  "level": 0.01,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "math",
+  "set": "selective_math_grad_x_act",
+  "level": 0.02,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "math",
+  "set": "selective_math_grad_x_act",
+  "level": 0.05,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "code",
+  "set": "selective_code_grad_x_act",
+  "level": 0.005,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "code",
+  "set": "selective_code_grad_x_act",
+  "level": 0.01,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "code",
+  "set": "selective_code_grad_x_act",
+  "level": 0.02,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "code",
+  "set": "selective_code_grad_x_act",
+  "level": 0.05,
+  "gated_out": false,
+  "beats_matched_random": false,
+  "beats_other_tasks": true,
+  "success": false
+ },
+ {
+  "task": "knowledge",
+  "set": "selective_knowledge_grad_x_act",
+  "level": 0.005,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "knowledge",
+  "set": "selective_knowledge_grad_x_act",
+  "level": 0.01,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "knowledge",
+  "set": "selective_knowledge_grad_x_act",
+  "level": 0.02,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ },
+ {
+  "task": "knowledge",
+  "set": "selective_knowledge_grad_x_act",
+  "level": 0.05,
+  "gated_out": false,
+  "beats_matched_random": true,
+  "beats_other_tasks": true,
+  "success": true
+ }
+]

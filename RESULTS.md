@@ -96,3 +96,13 @@ Selective sets at level 0.25 are capped by eligibility (math 12.9%, code 13.9%, 
 - Merge: 0.5-10% and `original` from the ZBook (A5000), 25% from the laptop (RTX 2070). Both `original` runs agree on every item on all four sets. Raw: results/zbook/, results/ablation_generate_msi/, merged results/ablation_generate/.
 - Criterion (beats 3-seed matched random with Holm p<0.05 and beats both other tasks): 9/18. Math 5/6 (0.5-10%; 25% does not beat random after Holm). Code 4/6 (0.5-5%; 10% and 25% do not beat the other tasks). Knowledge gated out (baseline 9.3%).
 - Full table: results/summary_generate.csv; verdicts: results/verdicts_generate.json.
+
+## 2026-12-31 17:38: gradient-matched controls, loss (PROTOCOL.md Change 2)
+- 60 control conditions, 5 seeds, levels 0.5-5%, all channels matched. 11/12 cells pass; code at 5% fails (selected +2.03 vs matched random +1.94).
+- Own-task loss increase, selected / matched random at 0.5%: math +0.516 / +0.004, code +1.039 / +0.284, knowledge +2.045 / +0.084.
+- Files: results/summary_loss_gm.csv, results/verdicts_loss_gm.json. The MSI paused several times for heat (results/gm.log). Accuracy at 0.5/1% running.
+
+## 2026-12-31 19:35: progress note
+- Matched-control accuracy run (0.5/1%, 17 conditions) paused with 3 finished. No accuracy conclusion yet.
+- Gradient-matched loss result (11/12 cells pass) is complete; see the 17:38 entry and PROTOCOL.md Change 2.
+- Next: finish the accuracy run, then a second model (Gemma 3 1B) and a format test.
